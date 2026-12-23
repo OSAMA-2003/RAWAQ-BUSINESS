@@ -201,7 +201,7 @@ export interface PartnerItem {
   categoryId: number;
   title?: string;
   image?: string;
-  imageFit?:  "cover";
+  imageFit?: "cover" | "contain";
   imageBg?: string;
   summary: string;
   about: string;
