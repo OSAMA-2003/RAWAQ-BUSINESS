@@ -57,20 +57,19 @@ export function Cover({ icon }: { icon: IconName }) {
 
 export function PartnerCard({ partner }: { partner: PartnerItem }) {
   const cat = CATEGORIES[partner.categoryId];
-  const isContain = partner.imageFit === "contain";
   return (
-    <Link className="c partner-card" href={`/partners/${partner.id}`}>
+    <Link
+      className="c partner-card group flex h-full flex-col overflow-hidden rounded-[26px] p-0 text-center"
+      href={`/partners/${partner.id}`}
+    >
       {partner.image ? (
-        <div
-          className={`partner-media${isContain ? " is-logo" : " is-photo"}`}
-          style={{ background: partner.imageBg || "#f8f9fa" }}
-        >
+        <div className="partner-media">
           <img
             src={partner.image}
             alt={partner.name}
+            className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
             style={{
-              objectFit: partner.imageFit || "cover",
-              objectPosition: "center",
+              objectPosition: partner.imagePosition || "center",
             }}
           />
         </div>
@@ -79,14 +78,22 @@ export function PartnerCard({ partner }: { partner: PartnerItem }) {
           <Icon name={cat.icon} className="partner-media-ic" />
         </div>
       )}
-      <div className="partner-card-body">
-        <span className="partner-badge">{cat.name}</span>
-        <h3>{partner.name}</h3>
-        {partner.title ? (
-          <p className="partner-role">{partner.title}</p>
-        ) : null}
-        <p className="partner-summary">{partner.summary}</p>
-        <b className="partner-cta">عرض الملف ←</b>
+      <div className="flex flex-1 flex-col items-center px-5 pt-4 pb-5">
+        <span className="mb-2.5 inline-block rounded-full border border-gold/35 bg-gold/15 px-3 py-1 text-xs font-semibold text-brand">
+          {cat.name}
+        </span>
+        <h3 className="mb-1.5 w-full truncate text-[1.3rem] leading-[1.4]">
+          {partner.name}
+        </h3>
+        <p className="mb-2 h-5 w-full truncate text-[13px] font-semibold leading-5 text-brand-mid">
+          {partner.title || "\u00A0"}
+        </p>
+        <p className="mb-4 line-clamp-2 h-[3.25rem] w-full text-sm leading-[1.625rem] text-ink">
+          {partner.summary}
+        </p>
+        <span className="mt-auto inline-flex w-full items-center justify-center rounded-full border border-brand/10 bg-brand/5 px-4 py-2 text-[13.5px] font-semibold text-brand transition-colors duration-200 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+          عرض الملف ←
+        </span>
       </div>
     </Link>
   );
@@ -96,11 +103,17 @@ export function CategoryGrid() {
   return (
     <div className="g">
       {CATEGORIES.map((c) => (
-        <Link key={c.id} className="c" href={`/partners/category/${c.id}`}>
+        <Link
+          key={c.id}
+          className="c flex h-full flex-col p-5"
+          href={`/partners/category/${c.id}`}
+        >
           <Icon name={c.icon} />
-          <h3>{c.name}</h3>
-          <p>{c.description}</p>
-          <b>استكشف المجال ←</b>
+          <h3 className="truncate">{c.name}</h3>
+          <p className="mb-3 line-clamp-2 min-h-[3.25rem] text-sm leading-[1.625rem]">
+            {c.description}
+          </p>
+          <b className="mt-auto">استكشف المجال ←</b>
         </Link>
       ))}
     </div>
@@ -109,25 +122,31 @@ export function CategoryGrid() {
 
 export function NewsCard({ item }: { item: NewsItem }) {
   return (
-    <Link className="c" href={`/news/${item.id}`}>
+    <Link className="c flex h-full flex-col p-5" href={`/news/${item.id}`}>
       <Cover icon={item.icon} />
-      <p className="k">{item.category} · تاريخ تجريبي</p>
-      <h3>{item.title}</h3>
-      <p>محتوى تجريبي يُستبدل بالخبر الحقيقي.</p>
+      <p className="k truncate">{item.category} · تاريخ تجريبي</p>
+      <h3 className="line-clamp-2 min-h-[2.9em]">{item.title}</h3>
+      <p className="mt-auto line-clamp-2 text-sm leading-[1.625rem]">
+        محتوى تجريبي يُستبدل بالخبر الحقيقي.
+      </p>
     </Link>
   );
 }
 
 export function CourseCard() {
   return (
-    <Link className="c" href="/courses/ai">
+    <Link className="c flex h-full flex-col p-5" href="/courses/ai">
       <div className="course-card-media">
         <img src={AI_COURSE.image} alt={AI_COURSE.title} />
       </div>
-      <p className="k">{AI_COURSE.categoryTag}</p>
-      <h3 dir="ltr">{AI_COURSE.title}</h3>
-      <p>{AI_COURSE.shortDesc}</p>
-      <b>عرض التفاصيل ←</b>
+      <p className="k truncate">{AI_COURSE.categoryTag}</p>
+      <h3 dir="ltr" className="truncate">
+        {AI_COURSE.title}
+      </h3>
+      <p className="mb-4 line-clamp-2 min-h-[3.25rem] text-sm leading-[1.625rem]">
+        {AI_COURSE.shortDesc}
+      </p>
+      <b className="mt-auto">عرض التفاصيل ←</b>
     </Link>
   );
 }

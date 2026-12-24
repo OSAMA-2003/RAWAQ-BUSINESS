@@ -45,13 +45,13 @@ export default function HomePage() {
             <path
               pathLength={1}
               d="M70 390V170L200 50l130 120v220"
-              style={{ stroke: "var(--leaf)", strokeWidth: 30 }}
+              style={{ stroke: "#114930", strokeWidth: 30 }}
             />
             <path
               pathLength={1}
               d="M125 390V195l75-70 75 70v195"
               style={{
-                stroke: "color-mix(in srgb, var(--g) 18%, transparent)",
+                stroke: "color-mix(in srgb, #114930 18%, transparent)",
                 strokeWidth: 12,
               }}
             />
@@ -152,7 +152,7 @@ export default function HomePage() {
         </div>
       </Section> */}
 
-      <Section title="كن جزءاً من شبكة شركائنا" dark>
+      {/* <Section  title="كن جزءاً من شبكة شركائنا" dark>
         <p>هل تقدم خدمة مميزة؟ نرحب بالتعاون معك.</p>
         <a
           className="b au"
@@ -162,7 +162,7 @@ export default function HomePage() {
         >
           انضم كشريك
         </a>
-      </Section>
+      </Section> */}
 
       <CtaSection />
     </>
