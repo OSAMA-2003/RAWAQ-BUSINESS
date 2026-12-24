@@ -51,7 +51,6 @@ export const NAV_ITEMS: { href: string; label: string }[] = [
   { href: "/courses", label: "البرامج" },
   { href: "/partners", label: "شركاؤنا" },
   { href: "/services", label: "خدماتنا" },
-  { href: "/news", label: "الأخبار والفعاليات" },
   { href: "/contact", label: "تواصل معنا" },
   { href: "/join", label: "انضم كشريك" },
 ];
@@ -152,46 +151,6 @@ export const SERVICES: ServiceItem[] = [
     title: "بناء الشراكات",
     icon: "handshake",
     description: "الربط بين الأطراف المناسبة للتعاون.",
-  },
-];
-
-export interface NewsItem {
-  id: number;
-  title: string;
-  category: string;
-  icon: IconName;
-}
-
-export const NEWS: NewsItem[] = [
-  {
-    id: 0,
-    title: "إطلاق برنامج مهارات الذكاء الاصطناعي",
-    category: "إطلاق البرامج",
-    icon: "rocket",
-  },
-  {
-    id: 1,
-    title: "ورشة عمل لرواد الأعمال",
-    category: "الفعاليات وورش العمل",
-    icon: "calendar",
-  },
-  {
-    id: 2,
-    title: "شراكة جديدة",
-    category: "الشراكات الجديدة",
-    icon: "handshake",
-  },
-  {
-    id: 3,
-    title: "خبر من الشركة",
-    category: "أخبار الشركة",
-    icon: "newspaper",
-  },
-  {
-    id: 4,
-    title: "قصة نجاح",
-    category: "قصص النجاح",
-    icon: "award",
   },
 ];
 

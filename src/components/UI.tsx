@@ -5,7 +5,6 @@ import {
   CATEGORIES,
   CONTACT,
   type IconName,
-  type NewsItem,
   type PartnerItem,
 } from "@/data/site";
 
@@ -117,19 +116,6 @@ export function CategoryGrid() {
         </Link>
       ))}
     </div>
-  );
-}
-
-export function NewsCard({ item }: { item: NewsItem }) {
-  return (
-    <Link className="c flex h-full flex-col p-5" href={`/news/${item.id}`}>
-      <Cover icon={item.icon} />
-      <p className="k truncate">{item.category} · تاريخ تجريبي</p>
-      <h3 className="line-clamp-2 min-h-[2.9em]">{item.title}</h3>
-      <p className="mt-auto line-clamp-2 text-sm leading-[1.625rem]">
-        محتوى تجريبي يُستبدل بالخبر الحقيقي.
-      </p>
-    </Link>
   );
 }
 

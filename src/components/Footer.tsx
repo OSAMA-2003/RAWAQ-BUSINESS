@@ -6,7 +6,7 @@ const QUICK_LINKS = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "من نحن" },
   { href: "/courses", label: "البرامج" },
-  { href: "/news", label: "الأخبار والفعاليات" },
+  { href: "/contact", label: "تواصل معنا" },
 ];
 
 const ECOSYSTEM_LINKS = [
@@ -23,7 +23,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link href="/" className="footer-logo-wrap">
-              <img src="/logo.jpg" alt="رواق بيزنس" />
+              <img src="/logo.png" alt="رواق بيزنس" />
               <div>
                 <h2 className="footer-title">رواق بيزنس</h2>
                 <span className="footer-en" dir="ltr">

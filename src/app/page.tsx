@@ -5,10 +5,9 @@ import {
   CategoryGrid,
   CourseCard,
   CtaSection,
-  NewsCard,
   Section,
 } from "@/components/UI";
-import { CATEGORIES, CONTACT, NEWS } from "@/data/site";
+import { CATEGORIES, CONTACT } from "@/data/site";
 
 const WHY_ITEMS = [
   "تنوع مجالات التعاون",
@@ -143,14 +142,6 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
-
-      {/* <Section title="آخر أخبارنا وفعالياتنا">
-        <div className="g">
-          {NEWS.slice(0, 3).map((item) => (
-            <NewsCard key={item.id} item={item} />
-          ))}
-        </div>
-      </Section> */}
 
       {/* <Section  title="كن جزءاً من شبكة شركائنا" dark>
         <p>هل تقدم خدمة مميزة؟ نرحب بالتعاون معك.</p>

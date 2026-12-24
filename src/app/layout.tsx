@@ -8,7 +8,7 @@ import PageAnimator from "@/components/PageAnimator";
 export const metadata: Metadata = {
   title: "رواق بيزنس",
   description:
-    "موقع رواق بيزنس بالعربية: البرامج التدريبية، الشركاء وتصنيفاتهم، الخدمات، الأخبار والفعاليات، ونماذج التسجيل والتواصل.",
+    "موقع رواق بيزنس بالعربية: البرامج التدريبية، الشركاء وتصنيفاتهم، الخدمات، ونماذج التسجيل والتواصل.",
 };
 
 export default function RootLayout({

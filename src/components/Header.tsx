@@ -47,7 +47,7 @@ export default function Header() {
             className="shrink-0 transition-transform duration-200 hover:scale-[1.03]"
           >
             <img
-              src="/logo.jpg"
+              src="/logo.png"
               alt="رواق بيزنس"
               className="block h-auto w-[62px] rounded-[10px]"
             />
