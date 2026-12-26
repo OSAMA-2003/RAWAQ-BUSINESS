@@ -1,5 +1,6 @@
 import {
   Award,
+  BookOpen,
   Brain,
   Briefcase,
   Building2,
@@ -16,6 +17,7 @@ import {
   Handshake,
   HeartPulse,
   Image as ImageIcon,
+  Landmark,
   Link2,
   Linkedin,
   Mail,
@@ -23,6 +25,7 @@ import {
   MessageCircle,
   Newspaper,
   Phone,
+  Printer,
   Rocket,
   Scale,
   ShoppingBag,
@@ -66,6 +69,9 @@ const ICONS: Record<IconName, React.ComponentType<LucideProps>> = {
   linkedin: Linkedin,
   globe: Globe,
   link: Link2,
+  landmark: Landmark,
+  "book-open": BookOpen,
+  printer: Printer,
 };
 
 export default function Icon({

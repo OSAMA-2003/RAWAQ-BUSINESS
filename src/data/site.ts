@@ -29,7 +29,10 @@ export type IconName =
   | "facebook"
   | "linkedin"
   | "globe"
-  | "link";
+  | "link"
+  | "landmark"
+  | "book-open"
+  | "printer";
 
 export const CONTACT = {
   phone: "01070616447",
@@ -111,11 +114,19 @@ export const CATEGORIES: Category[] = CAT_NAMES.map((name, i) => ({
   description: CAT_DESCS[i],
 }));
 
+export interface ServiceGroup {
+  title: string;
+  icon: IconName;
+  items: string[];
+}
+
 export interface ServiceItem {
   id: number;
   title: string;
   icon: IconName;
+  image: string;
   description: string;
+  groups?: ServiceGroup[];
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -123,37 +134,92 @@ export const SERVICES: ServiceItem[] = [
     id: 0,
     title: "التدريب والتطوير",
     icon: "graduation-cap",
+    image: "/services/training.jpg",
     description: "برامج لتنمية مهارات الأفراد والفرق.",
   },
   {
     id: 1,
     title: "الاستشارات الإدارية",
     icon: "briefcase",
+    image: "/services/consulting.jpg",
     description: "مراجعة طريقة العمل وتنظيم الإدارة.",
   },
   {
     id: 2,
     title: "الحلول التسويقية",
     icon: "megaphone",
+    image: "/services/marketing.jpg",
     description: "تخطيط الحملات والمحتوى والهوية.",
   },
   {
     id: 3,
     title: "التحول الرقمي",
     icon: "cpu",
+    image: "/services/digital-transformation.jpg",
     description: "نقل خطوات العمل إلى أدوات رقمية.",
   },
   {
     id: 4,
     title: "تطوير الأعمال",
     icon: "trending-up",
+    image: "/services/business-development.jpg",
     description: "دراسة فرص النمو والأسواق.",
   },
   {
     id: 5,
     title: "بناء الشراكات",
     icon: "handshake",
+    image: "/services/partnerships.jpg",
     description: "الربط بين الأطراف المناسبة للتعاون.",
+  },
+  {
+    id: 6,
+    title: "الخدمات التعليمية والحكومية",
+    icon: "landmark",
+    image: "/services/education-gov.jpg",
+    description:
+      "تقديم ومتابعة مجموعة من الخدمات التعليمية والحكومية من خلال مكان واحد.",
+    groups: [
+      {
+        title: "وزارة التربية والتعليم",
+        icon: "building-2",
+        items: [
+          "الاستعلام عن النتائج.",
+          "استخراج شهادات القيد.",
+          "تجهيز ملفات التقديم.",
+          "تحويل الطلاب بين المدارس.",
+        ],
+      },
+      {
+        title: "الجامعات والمعاهد",
+        icon: "graduation-cap",
+        items: [
+          "خدمات تنسيق الجامعات.",
+          "التسجيل بالمعاهد.",
+          "استخراج بيان حالة الطالب.",
+        ],
+      },
+      {
+        title: "الخدمات البحثية والأكاديمية",
+        icon: "book-open",
+        items: [
+          "كتابة الأبحاث العلمية.",
+          "إعداد وتنسيق الأبحاث.",
+          "المساعدة في تجهيز المتطلبات البحثية.",
+        ],
+      },
+      {
+        title: "خدمات الطباعة",
+        icon: "printer",
+        items: [
+          "طباعة المستندات والأوراق.",
+          "طباعة الأبحاث العلمية.",
+          "طباعة ملفات التقديم.",
+          "طباعة الشهادات والمستندات.",
+          "تصوير المستندات.",
+        ],
+      },
+    ],
   },
 ];
 
