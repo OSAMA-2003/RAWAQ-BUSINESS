@@ -26,7 +26,10 @@ export type IconName =
   | "mail"
   | "phone"
   | "message-circle"
-  | "facebook";
+  | "facebook"
+  | "linkedin"
+  | "globe"
+  | "link";
 
 export const CONTACT = {
   phone: "01070616447",
@@ -154,6 +157,12 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
+export interface PartnerSocialLink {
+  label: string;
+  url: string;
+  icon: "facebook" | "linkedin" | "globe" | "link";
+}
+
 export interface PartnerItem {
   id: number;
   name: string;
@@ -165,6 +174,9 @@ export interface PartnerItem {
   imageBg?: string;
   phone?: string;
   whatsapp?: string;
+  socials?: PartnerSocialLink[];
+  gallery?: string[];
+  galleryTitle?: string;
   summary: string;
   about: string;
   memberships?: string[];
@@ -180,7 +192,7 @@ const FEATURED_PARTNERS: PartnerItem[] = [
     name: "أ. شيماء أبو سديرة",
     title: "محامية بالنقض · للاستشارات القانونية",
     categoryId: 4,
-    image: "/partners/shaimaa-legal.jpg",
+    image: "/partners/shaimaa/shaimaa-legal.jpg",
     imageFit: "cover",
     imageBg: "#faf8f4",
     phone: "01018877674",
@@ -196,20 +208,45 @@ const FEATURED_PARTNERS: PartnerItem[] = [
       "التمثيل القانوني وإعداد المذكرات والدفاع في القضايا المختلفة",
     ],
   },
- 
+
   {
     id: 2,
     name: "م. أسامة أحمد",
     title: "Software Developer & Full Stack",
     categoryId: 6,
-    image: "/partners/Osama-software.jpg",
+    image: "/partners/Osama/Osama-software-logo.jpg",
     imageFit: "cover",
     imageBg: "#000000",
     phone: "01559274930",
     whatsapp: "201559274930",
+    socials: [
+      {
+        label: "Facebook",
+        url: "https://www.facebook.com/osama.ahmed.787630/",
+        icon: "facebook",
+      },
+      {
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/in/osamaahmedd/",
+        icon: "linkedin",
+      },
+      {
+        label: "Portfolio",
+        url: "https://osama-ahmd-portfolio.vercel.app/",
+        icon: "globe",
+      },
+    ],
+    galleryTitle: "معرض الأعمال والفعاليات",
+    gallery: [
+      "/partners/Osama/p1.jpg",
+      "/partners/Osama/p2.jpg",
+      "/partners/Osama/p3.jpg",
+      "/partners/Osama/p4.jpg",
+      "/partners/Osama/p5.jpg",
+    ],
     summary: "مهندس برمجيات ومواقع ومدرب متخصص في تطوير تطبيقات الويب الكاملة.",
     about:
-      "مهندس برمجيات ومواقع (Software Developer & Full Stack) ومدرب، يعمل على تصميم وتطوير المواقع والتطبيقات الحديثة بأعلى جودة وأداء، إلى جانب تقديم التدريب العملي وورش العمل في البرمجة وتوظيف أدوات الذكاء الاصطناعي.",
+      "أسامة أحمد هو مطور برمجيات ومدرب في مجال الذكاء الاصطناعي، يمتلك خبرة تزيد عن 3 سنوات في تطوير الويب والتكنولوجيا، ويهتم بتوظيف التقنيات الحديثة والذكاء الاصطناعي في تطوير الأعمال وصناعة الفرص.\n\nخلال رحلته، عمل على تطوير العديد من المشاريع الرقمية، وشارك في تدريب وتأهيل الشباب والطلاب، ومساعدتهم على اكتساب المهارات التقنية والعملية التي يحتاجونها لمواكبة سوق العمل.\n\nكما يمتلك حضورًا في مجال صناعة المحتوى التقني، حيث وصل مجتمعه على LinkedIn إلى أكثر من 20 ألف متابع، وشارك كمتحدث في فعاليات ومبادرات تقنية، من بينها TEDx.\n\nيؤمن أسامة بأن المعرفة والمهارات لا تكتمل قيمتها إلا عندما تتحول إلى فرص حقيقية، وأن دعم المواهب وربطها بسوق العمل يمثل خطوة أساسية لبناء مجتمع أكثر تطورًا.\n\nومن خلال مشاركته في Rowaq Business، يسعى إلى المساهمة في تقديم تجربة مختلفة تدعم أصحاب الأفكار والمشروعات ومقدمي الخدمات، وتساعدهم على الظهور والتطور والوصول إلى فرص جديدة.",
     services: [
       "تطوير المواقع والتطبيقات الكاملة (Full Stack)",
       "تصميم وبناء صفحات الهبوط والمواقع التعريفية والتجارية",
@@ -222,9 +259,21 @@ const FEATURED_PARTNERS: PartnerItem[] = [
     name: "Mind",
     title: "وكالة تسويق رقمي وصناعة علامات تجارية",
     categoryId: 0,
-    image: "/partners/mind-marketing-agency.jpg",
+    image: "/partners/Mind/mind-marketing-agency.jpg",
     imageFit: "cover",
     imageBg: "#120206",
+    socials: [
+      {
+        label: "Facebook",
+        url: "https://www.facebook.com/profile.php?id=61572294672248",
+        icon: "facebook",
+      },
+      {
+        label: "Linktree",
+        url: "https://linktr.ee/MindMarketing1",
+        icon: "link",
+      },
+    ],
     summary:
       "وكالة تسويق رقمي وإبداع تركز على بناء الهوية وإدارة الحملات الإعلانية لتحقيق نمو حقيقي.",
     about:
@@ -239,34 +288,52 @@ const FEATURED_PARTNERS: PartnerItem[] = [
   {
     id: 4,
     name: "د. محمد تعلب",
-    title: "المدير التنفيذي لشركة ثيتا فارما ",
+    title: "مؤسس شركة Safety-Lifestyle",
     categoryId: 1,
-    image: "/partners/Dr-mohamed-talab.jpg",
+    image: "/partners/Safety-lifestyle/Dr-mohamed-talab-logo.jpg",
     imageFit: "cover",
-    imageBg: "#f3ece3",
+    imageBg: "#ffffff",
     phone: "01222242305",
     whatsapp: "201222242305",
-    summary:
-      "المدير التنفيذي لشركة ثيتا فارما للصناعات الدوائية وشركة جولدن الجبالي للمستلزمات الطبية (أحزمة وأربطة).",
-    about:
-      "الدكتور محمد تعلب المدير التنفيذي لشركة ثيتا فارما للصناعات الدوائية وشركة جولدن الجبالي للمستلزمات الطبية المتخصصة في الأحزمة والأربطة الطبية. يقدم منتجات دوائية وطبيعية مبتكرة ومستلزمات طبية عالية الجودة تهدف إلى تحسين جودة حياة المرضى ودعم صحة المفاصل والغضاريف.",
-    services: [
-      "أقراص روماشيف (Romashif): خلاصة فوائد الرمان كمضاد للأكسدة ودعم صحة الجسم",
-      "تيفولي كريم (Tivoli Cream Gel): أول كريم بسم النحل لتحسين جودة حياة مريض التهاب المفاصل المزمن وتآكل الغضاريف",
-      "مستلزمات جولدن الجبالي الطبية: أحزمة وأربطة طبية متخصصة",
+    socials: [
+      {
+        label: "Facebook",
+        url: "https://www.facebook.com/profile.php?id=61597754860726",
+        icon: "facebook",
+      },
     ],
+    galleryTitle: "المنتجات",
+    gallery: [
+      "/partners/Safety-lifestyle/p1.jpg",
+      "/partners/Safety-lifestyle/p2.jpg",
+      "/partners/Safety-lifestyle/p3.jpg",
+      "/partners/Safety-lifestyle/p4.jpg",
+      "/partners/Safety-lifestyle/p5.jpg",
+    ],
+    summary:
+      "مؤسس شركة Safety-Lifestyle للمستلزمات الطبية والمدير التنفيذي لشركة ثيتا فارما للصناعات الدوائية.",
+    about:
+      "الدكتور محمد تعلب هو مؤسس شركة Safety-Lifestyle للمستلزمات الطبية، والمدير التنفيذي لشركة ثيتا فارما للصناعات الدوائية وشركة جولدن الجبالي للمستلزمات الطبية (أحزمة وأربطة). يقدم حلولاً طبية ومنتجات عالية الجودة تهدف إلى تحسين جودة حياة العملاء ودعم الصحة العامة والمفاصل والغضاريف.",
+    services: [],
   },
-   {
+  {
     id: 1,
     name: "د. فاطمة حامد",
     title: "دكتوراه الفلسفة في أصول التربية ",
     categoryId: 2,
-    image: "/partners/dr-fatma.jpg",
+    image: "/partners/dr-fatma/dr-fatma.jpg",
     imageFit: "cover",
     imagePosition: "center 18%",
     imageBg: "#2e3440",
     phone: "01127376464",
     whatsapp: "201127376464",
+    socials: [
+      {
+        label: "Facebook",
+        url: "https://www.facebook.com/fatma.hamid.31",
+        icon: "facebook",
+      },
+    ],
     summary:
       "دكتوراه الفلسفة في أصول التربية — كلية التربية جامعة سوهاج، مدربة ومحاضرة معتمدة في الصحة النفسية والإرشاد الأسري والتربوي.",
     about:

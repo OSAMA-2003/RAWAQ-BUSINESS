@@ -429,6 +429,15 @@ a.c:hover {
   }
 }
 
+@keyframes gallery-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
 /* Bento grid */
 .bento {
   display: grid;

@@ -99,7 +99,7 @@ export default function Footer() {
                     <Icon name="message-circle" className="footer-ic" />
                   </span>
                   <span>
-                    واتساب: <bdi dir="ltr">{CONTACT.phone}</bdi>
+                    واتساب 
                   </span>
                 </a>
               </li>
@@ -113,7 +113,7 @@ export default function Footer() {
                   <span className="footer-contact-icon">
                     <Icon name="facebook" className="footer-ic" />
                   </span>
-                  <span>صفحة رواق بيزنس على فيسبوك</span>
+                  <span> فيسبوك</span>
                 </a>
               </li>
             </ul>

@@ -74,36 +74,52 @@ export default function HomePage() {
         </div>
       </div>
 
-      <Section title="من نحن؟">
-        <p>
-          رواق بيزنس بيئة عملية بتربط بين اللي عايز يتعلم مهارة تفتح له باب دخل،
-          وأصحاب الخبرات والشركات اللي بتدور على شريك موثوق — عشان الفكرة تتحول
-          لخطوة عملية ونتيجة حقيقية.
-        </p>
-        <Link className="b" href="/about">
-          اكتشف القيمة اللي بنقدمها
-        </Link>
-      </Section>
+      <Section title="من نحن">
+        <div className="mt-6 grid gap-10 md:grid-cols-[1.25fr_0.75fr] md:items-center">
+          <div>
+            <p className="mb-2 text-sm font-semibold text-gold">
+              من سوهاج إلى مختلف أنحاء مصر
+            </p>
+            <h3 className="mb-4 text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-brand">
+              كيان يجمع أصحاب الأفكار والخبرات وفرص النمو في مكان واحد.
+            </h3>
+            <p className="mb-6 max-w-2xl text-[16px] leading-[1.9] text-ink">
+              نساعد رواد الأعمال وأصحاب المشروعات والمستقلين والمدربين على
+              الظهور، عرض خدماتهم، وبناء علاقات مهنية تفتح أبواباً جديدة للتطور.
+            </p>
+            <Link className="b" href="/about">
+              تعرّف علينا أكثر ←
+            </Link>
+          </div>
 
-      <Section title="ماذا نقدم؟">
-        <div className="bento">
-          <Link className="c" href="/courses">
-            <Icon name="graduation-cap" />
-            <h3>التعليم والتدريب</h3>
-            <p>برامج تطور مهاراتك وفق متطلبات سوق العمل.</p>
-          </Link>
-          <Link className="c" href="/partners">
-            <Icon name="handshake" />
-            <h3>الشراكات</h3>
-            <p>شبكة من الشركات ومقدمي الخدمات والخبراء.</p>
-          </Link>
-          <Link className="c" href="/services">
-            <Icon name="trending-up" />
-            <h3>تطوير الأعمال</h3>
-            <p>فرص تعاون تساعدك على النمو.</p>
-          </Link>
+          <div className="flex flex-col gap-5">
+            {[
+              {
+                title: "ظهور أوسع",
+                desc: "اعرض خدماتك أمام الجمهور المناسب.",
+              },
+              {
+                title: "علاقات مهنية",
+                desc: "مجتمع يجمع رواد الأعمال والخبراء.",
+              },
+              {
+                title: "فرص حقيقية",
+                desc: "برامج تدريبية وشراكات للنمو.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="border-r-2 border-gold pr-4"
+              >
+                <h3 className="!mb-1 text-lg text-brand">{item.title}</h3>
+                <p className="!m-0 text-sm text-ink">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
+
+     
 
       
 
@@ -132,6 +148,27 @@ export default function HomePage() {
         <CategoryGrid />
       </Section>
 
+
+      <Section title="ماذا نقدم؟">
+        <div className="bento">
+          <Link className="c" href="/courses">
+            <Icon name="graduation-cap" />
+            <h3>التعليم والتدريب</h3>
+            <p>برامج تطور مهاراتك وفق متطلبات سوق العمل.</p>
+          </Link>
+          <Link className="c" href="/partners">
+            <Icon name="handshake" />
+            <h3>الشراكات</h3>
+            <p>شبكة من الشركات ومقدمي الخدمات والخبراء.</p>
+          </Link>
+          <Link className="c" href="/services">
+            <Icon name="trending-up" />
+            <h3>تطوير الأعمال</h3>
+            <p>فرص تعاون تساعدك على النمو.</p>
+          </Link>
+        </div>
+      </Section>
+
       <Section title="لماذا رواق بيزنس؟" dark>
         <div className="g">
           {WHY_ITEMS.map((text, idx) => (
@@ -142,6 +179,11 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
+
+
+
+ 
+
 
       {/* <Section  title="كن جزءاً من شبكة شركائنا" dark>
         <p>هل تقدم خدمة مميزة؟ نرحب بالتعاون معك.</p>

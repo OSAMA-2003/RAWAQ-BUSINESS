@@ -11,10 +11,13 @@ import {
   Facebook,
   Flag,
   Gem,
+  Globe,
   GraduationCap,
   Handshake,
   HeartPulse,
   Image as ImageIcon,
+  Link2,
+  Linkedin,
   Mail,
   Megaphone,
   MessageCircle,
@@ -60,6 +63,9 @@ const ICONS: Record<IconName, React.ComponentType<LucideProps>> = {
   phone: Phone,
   "message-circle": MessageCircle,
   facebook: Facebook,
+  linkedin: Linkedin,
+  globe: Globe,
+  link: Link2,
 };
 
 export default function Icon({
